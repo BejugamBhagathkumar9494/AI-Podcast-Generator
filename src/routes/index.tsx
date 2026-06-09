@@ -5,9 +5,9 @@ import { motion, AnimatePresence } from "framer-motion";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Podcast Gen - Create Your Podcast" },
+      { title: "AI Podcast Generator - Create Your Podcast" },
       { name: "description", content: "Generate podcasts on any topic instantly." },
-      { property: "og:title", content: "Podcast Gen" },
+      { property: "og:title", content: "AI Podcast Generator" },
       { property: "og:description", content: "Generate podcasts on any topic instantly." },
     ],
   }),
@@ -123,7 +123,7 @@ function Index() {
             </span>
           </motion.div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Podcast Gen
+            AI Podcast Generator
           </h1>
           <p className="mt-2 text-base text-muted-foreground">
             Create a podcast on any topic in seconds

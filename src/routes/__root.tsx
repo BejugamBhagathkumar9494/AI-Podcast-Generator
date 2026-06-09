@@ -77,10 +77,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Podcast Gen" },
+      { title: "AI Podcast Generator" },
       { name: "description", content: "Generate podcasts on any topic instantly." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Podcast Gen" },
+      { property: "og:title", content: "AI Podcast Generator" },
       { property: "og:description", content: "Generate podcasts on any topic instantly." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
