@@ -301,7 +301,7 @@ function Index() {
                     </span>
                   </div>
                   <p className="text-sm font-semibold text-foreground">
-                    Oops! Something went wrong. Please try again
+                    Failed to generate podcast. Please try again.
                   </p>
                   <button
                     onClick={() => setStatus("idle")}
