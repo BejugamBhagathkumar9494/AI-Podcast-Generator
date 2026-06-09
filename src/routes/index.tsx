@@ -70,6 +70,9 @@ function Index() {
   const handleGenerate = useCallback(async () => {
     if (!topic.trim()) return;
     setStatus("loading");
+    if (audioUrl) {
+      URL.revokeObjectURL(audioUrl);
+    }
     setAudioUrl(null);
     try {
       const res = await fetch(WEBHOOK_URL, {
@@ -78,9 +81,9 @@ function Index() {
         body: JSON.stringify({ text: topic }),
       });
       if (!res.ok) throw new Error("Request failed");
-      const data = await res.json();
-      const url = data.audioFile ?? data.audioUrl;
-      if (!url) throw new Error("No audio file in response");
+      const blob = await res.blob();
+      if (!blob || blob.size === 0) throw new Error("Empty audio response");
+      const url = URL.createObjectURL(blob);
       setAudioUrl(url);
       setStatus("done");
       setTopic("");
@@ -88,7 +91,7 @@ function Index() {
       console.error(err);
       setStatus("error");
     }
-  }, [topic]);
+  }, [topic, audioUrl]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLInputElement>) => {
