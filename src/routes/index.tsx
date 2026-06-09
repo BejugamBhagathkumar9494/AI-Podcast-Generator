@@ -57,16 +57,37 @@ function AudioWaveBars() {
   );
 }
 
+const WEBHOOK_URL =
+  "https://bhagathkumar9494.app.n8n.cloud/webhook-test/76581cf8-ab5a-498f-8c99-efccd6b67520";
+
 function Index() {
   const [topic, setTopic] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "done">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">(
+    "idle"
+  );
+  const [audioUrl, setAudioUrl] = useState<string | null>(null);
 
-  const handleGenerate = useCallback(() => {
+  const handleGenerate = useCallback(async () => {
     if (!topic.trim()) return;
     setStatus("loading");
-    setTimeout(() => {
+    setAudioUrl(null);
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: topic }),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      const data = await res.json();
+      const url = data.audioFile ?? data.audioUrl;
+      if (!url) throw new Error("No audio file in response");
+      setAudioUrl(url);
       setStatus("done");
-    }, 2500);
+      setTopic("");
+    } catch (err) {
+      console.error(err);
+      setStatus("error");
+    }
   }, [topic]);
 
   const handleKeyDown = useCallback(
@@ -223,18 +244,18 @@ function Index() {
                 >
                   <AudioWaveBars />
                   <p className="text-sm font-medium text-foreground">
-                    Generating your podcast...
+                    Creating podcast... please wait!
                   </p>
                 </motion.div>
               )}
 
-              {status === "done" && (
+              {status === "done" && audioUrl && (
                 <motion.div
                   key="done"
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  className="flex flex-col items-center gap-3 text-center"
+                  className="flex w-full flex-col items-center gap-3 p-4 text-center"
                 >
                   <div className="flex items-center justify-center rounded-full bg-soft-pink/60 p-3">
                     <span className="text-2xl" role="img" aria-label="sparkles">
@@ -242,25 +263,55 @@ function Index() {
                     </span>
                   </div>
                   <p className="text-base font-semibold text-foreground">
-                    Feature coming soon!
+                    Podcast is ready! Click play to listen
                   </p>
-                  <p className="max-w-[200px] text-xs text-muted-foreground">
-                    We&apos;re working hard to bring podcast generation to life.
-                  </p>
+                  <audio
+                    controls
+                    src={audioUrl}
+                    className="w-full max-w-sm rounded-xl"
+                  >
+                    Your browser does not support the audio element.
+                  </audio>
                   <button
                     onClick={() => {
                       setStatus("idle");
-                      setTopic("");
+                      setAudioUrl(null);
                     }}
                     className="mt-1 rounded-xl bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition-colors hover:bg-accent"
                   >
-                    Try another topic
+                    Create another podcast
+                  </button>
+                </motion.div>
+              )}
+
+              {status === "error" && (
+                <motion.div
+                  key="error"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="flex flex-col items-center gap-3 p-4 text-center"
+                >
+                  <div className="flex items-center justify-center rounded-full bg-soft-pink/60 p-3">
+                    <span className="text-2xl" role="img" aria-label="warning">
+                      😿
+                    </span>
+                  </div>
+                  <p className="text-sm font-semibold text-foreground">
+                    Oops! Something went wrong. Please try again
+                  </p>
+                  <button
+                    onClick={() => setStatus("idle")}
+                    className="mt-1 rounded-xl bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition-colors hover:bg-accent"
+                  >
+                    Try again
                   </button>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
         </motion.div>
+
 
         {/* Footer */}
         <motion.p
