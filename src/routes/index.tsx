@@ -57,16 +57,37 @@ function AudioWaveBars() {
   );
 }
 
+const WEBHOOK_URL =
+  "https://bhagathkumar9494.app.n8n.cloud/webhook-test/76581cf8-ab5a-498f-8c99-efccd6b67520";
+
 function Index() {
   const [topic, setTopic] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "done">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">(
+    "idle"
+  );
+  const [audioUrl, setAudioUrl] = useState<string | null>(null);
 
-  const handleGenerate = useCallback(() => {
+  const handleGenerate = useCallback(async () => {
     if (!topic.trim()) return;
     setStatus("loading");
-    setTimeout(() => {
+    setAudioUrl(null);
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: topic }),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      const data = await res.json();
+      const url = data.audioFile ?? data.audioUrl;
+      if (!url) throw new Error("No audio file in response");
+      setAudioUrl(url);
       setStatus("done");
-    }, 2500);
+      setTopic("");
+    } catch (err) {
+      console.error(err);
+      setStatus("error");
+    }
   }, [topic]);
 
   const handleKeyDown = useCallback(
