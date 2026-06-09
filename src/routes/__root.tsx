@@ -77,14 +77,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AI Podcast Generator" },
+      { title: "Podcast Gen" },
       { name: "description", content: "Generate podcasts on any topic instantly." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "AI Podcast Generator" },
+      { property: "og:title", content: "Podcast Gen" },
       { property: "og:description", content: "Generate podcasts on any topic instantly." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Podcast Gen" },
+      { name: "twitter:description", content: "Generate podcasts on any topic instantly." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b845db95-7ddd-46df-a6ea-aa094e69da74/id-preview-b8c57578--f94d41a7-d6e3-4833-be89-09bc1f8a5646.lovable.app-1781005554030.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b845db95-7ddd-46df-a6ea-aa094e69da74/id-preview-b8c57578--f94d41a7-d6e3-4833-be89-09bc1f8a5646.lovable.app-1781005554030.png" },
     ],
     links: [
       {
