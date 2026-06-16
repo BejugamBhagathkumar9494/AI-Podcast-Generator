@@ -58,7 +58,7 @@ function AudioWaveBars() {
 }
 
 const WEBHOOK_URL =
-  "https://bhagathkumar9494.app.n8n.cloud/webhook/76581cf8-ab5a-498f-8c99-efccd6b67520";
+  "https://workflow.ccbp.in/webhook/76581cf8-ab5a-498f-8c99-efccd6b67520";
 
 function Index() {
   const [topic, setTopic] = useState("");
